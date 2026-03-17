@@ -1,0 +1,10 @@
+{% extends 'base.html' %} {% block title %} Dettagli {{ rows[0][1].title }} {%
+endblock %} {% block content %}
+<ul>
+  {% for actor, film in rows %}
+  <li>
+    {{ actor.first_name.capitalize() }} {{ actor.last_name.capitalize() }}
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

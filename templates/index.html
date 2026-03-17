@@ -1,0 +1,22 @@
+{% extends 'base.html' %} {% block title %} Ricerca Film {% endblock %} {% block
+content %}
+<form id="formica" action="/" method="post">
+  <label for="title">Titolo</label>
+  <input
+    type="text"
+    id="title"
+    name="title"
+    placeholder="Inserisci un titolo"
+  />
+  <button type="submit">Cerca</button>
+</form>
+<ul id="lista-title">
+  {% for film in films %}
+  <li>
+    <a href="/films/{{ film.film_id }}" target="_blank">{{ film.title }}</a>
+  </li>
+  {% else %}
+  <p>Nessun film trovato</p>
+  {% endfor %}
+</ul>
+{% endblock %}
